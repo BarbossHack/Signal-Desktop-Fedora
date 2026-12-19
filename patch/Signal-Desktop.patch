@@ -1,8 +1,8 @@
 diff --git a/package.json b/package.json
-index 0fed75f..ffded1c 100644
+index 2c69fec..2481d93 100644
 --- a/package.json
 +++ b/package.json
-@@ -508,7 +508,7 @@
+@@ -521,7 +521,7 @@
        "artifactName": "${name}_${version}_${arch}.${ext}",
        "target": [
          {
@@ -11,10 +11,10 @@ index 0fed75f..ffded1c 100644
            "arch": "x64"
          }
        ],
-diff --git a/scripts/prepare_linux_build.mjs b/scripts/prepare_linux_build.mjs
-index 4cd497b..7c8aafc 100644
---- a/scripts/prepare_linux_build.mjs
-+++ b/scripts/prepare_linux_build.mjs
+diff --git a/scripts/prepare_linux_build.mts b/scripts/prepare_linux_build.mts
+index d070f31..f1aa6d6 100644
+--- a/scripts/prepare_linux_build.mts
++++ b/scripts/prepare_linux_build.mts
 @@ -5,10 +5,10 @@ import fs from 'node:fs';
  import _ from 'lodash';
  import packageJson from '../package.json' with { type: 'json' };

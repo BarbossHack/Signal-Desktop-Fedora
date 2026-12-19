@@ -1,5 +1,5 @@
 diff --git a/ts/util/sendReceipts.preload.ts b/ts/util/sendReceipts.preload.ts
-index 0da5279..11cda7c 100644
+index 7dae953..15d51e8 100644
 --- a/ts/util/sendReceipts.preload.ts
 +++ b/ts/util/sendReceipts.preload.ts
 @@ -56,6 +56,9 @@ export async function sendReceipts({

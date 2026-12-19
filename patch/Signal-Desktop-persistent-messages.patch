@@ -1,17 +1,17 @@
 diff --git a/ts/components/conversation/Message.dom.tsx b/ts/components/conversation/Message.dom.tsx
-index 2100008..d800216 100644
+index d4ddffd..41634b2 100644
 --- a/ts/components/conversation/Message.dom.tsx
 +++ b/ts/components/conversation/Message.dom.tsx
-@@ -3455,7 +3455,7 @@ export class Message extends PureComponent<Props, State> {
-     const { expired, expiring, imageBroken, flashing } = this.state;
+@@ -3428,7 +3428,7 @@ export class Message extends PureComponent<Props, State> {
+     const { expired, expiring, flashing } = this.state;
  
      if (expired) {
 -      return null;
 +      // Avoid deleting expired messages from UX
      }
  
-     if (isSticker && (imageBroken || !attachments || !attachments.length)) {
-@@ -3562,7 +3562,6 @@ export class Message extends PureComponent<Props, State> {
+     if (isSticker && (!attachments || !attachments.length)) {
+@@ -3536,7 +3536,6 @@ export class Message extends PureComponent<Props, State> {
              shouldCollapseAbove && 'module-message--collapsed-above',
              shouldCollapseBelow && 'module-message--collapsed-below',
              isTargeted ? 'module-message--targeted' : null,
@@ -20,7 +20,7 @@ index 2100008..d800216 100644
            )}
            data-testid={timestamp}
 diff --git a/ts/services/expiringMessagesDeletion.preload.ts b/ts/services/expiringMessagesDeletion.preload.ts
-index 5df82e5..a46012e 100644
+index 68e7696..d1ce74f 100644
 --- a/ts/services/expiringMessagesDeletion.preload.ts
 +++ b/ts/services/expiringMessagesDeletion.preload.ts
 @@ -28,6 +28,8 @@ class ExpiringMessagesDeletionService {
@@ -42,15 +42,15 @@ index 5df82e5..a46012e 100644
  
      const soonestExpiry = await DataReader.getSoonestMessageExpiry();
 diff --git a/ts/util/deleteForEveryone.preload.ts b/ts/util/deleteForEveryone.preload.ts
-index 2e6ba1d..abaf456 100644
+index e3ffd16..1bc6213 100644
 --- a/ts/util/deleteForEveryone.preload.ts
 +++ b/ts/util/deleteForEveryone.preload.ts
 @@ -13,6 +13,9 @@ import { isAciString } from './isAciString.std.ts';
  import { eraseMessageContents } from './cleanup.preload.ts';
- import { notificationService } from '../services/notifications.preload.ts';
- import { DataWriter } from '../sql/Client.preload.ts';
+ import { notificationService } from '../services/notifications.dom.ts';
+ import { DataWriter } from '../sql/Client.dom.ts';
 +import { postSaveUpdates } from '../util/cleanup.preload.js';
-+import { itemStorage } from '../textsecure/Storage.preload.ts';
++import { itemStorage } from '../textsecure/Storage.dom.ts';
 +import { drop } from '../util/drop.std.ts';
  
  const log = createLogger('deleteForEveryone');
@@ -84,7 +84,7 @@ index 2e6ba1d..abaf456 100644
      return;
    }
 diff --git a/ts/util/sendReceipts.preload.ts b/ts/util/sendReceipts.preload.ts
-index 0da5279..11cda7c 100644
+index 7dae953..15d51e8 100644
 --- a/ts/util/sendReceipts.preload.ts
 +++ b/ts/util/sendReceipts.preload.ts
 @@ -56,6 +56,9 @@ export async function sendReceipts({

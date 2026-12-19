@@ -16,14 +16,14 @@ index a8eb0ad..101a335 100644
        fileMenu.submenu.unshift({
          type: 'separator',
 diff --git a/ts/state/ducks/app.preload.ts b/ts/state/ducks/app.preload.ts
-index 4c0a0f9..2e9b986 100644
+index 9dcf6ce..98aeab4 100644
 --- a/ts/state/ducks/app.preload.ts
 +++ b/ts/state/ducks/app.preload.ts
-@@ -89,7 +89,6 @@ function openStandalone(
+@@ -121,7 +121,6 @@ function openStandalone(
        log.warn(
-         `openStandalone: refusing because environment is ${getEnvironment()}`
+         `openStandalone: refusing because feature is not enabled: ${getEnvironment()}`
        );
 -      return;
      }
  
-     cancelInstall()(dispatch, getState, undefined);
+     dispatch(cancelInstall());
